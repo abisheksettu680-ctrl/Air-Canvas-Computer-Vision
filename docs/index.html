@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Air Canvas - Draw in the Air</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <h1>🎨 Air Canvas</h1>
+
+        <p>Draw in the Air Using Hand Gestures</p>
+
+    </header>
+
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <section class="intro">
+
+            <h2>Welcome to Air Canvas</h2>
+
+            <p>
+                Use your hand movements to draw
+                beautiful designs without a pen!
+            </p>
+
+        </section>
+
+
+        <!-- Drawing Application -->
+        <section class="app-layout">
+
+            <!-- Camera Section -->
+            <div class="workspace">
+
+                <h2>Live Camera</h2>
+
+                <div class="camera-stage">
+
+                    <video
+                        id="webcam"
+                        autoplay
+                        playsinline
+                        muted>
+                    </video>
+
+                    <canvas id="outputCanvas"></canvas>
+
+                    <div id="cameraPlaceholder">
+                        <h3>📷 Camera is Off</h3>
+                        <p>Click Start Camera to begin</p>
+                    </div>
+
+                </div>
+
+                <p id="statusText" role="status">
+                    Camera is not started.
+                </p>
+
+                <!-- Camera Buttons -->
+                <div class="buttons">
+
+                    <button id="startCameraBtn">
+                        Start Camera
+                    </button>
+
+                    <button id="clearBtn">
+                        Clear Canvas
+                    </button>
+
+                    <button id="saveBtn">
+                        Save Drawing
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Controls Section -->
+            <div class="controls">
+
+                <h2>Drawing Controls</h2>
+
+                <h3>Select Colour</h3>
+
+                <div class="color-picker">
+
+                    <button
+                        class="color-swatch"
+                        data-color="#ff0000"
+                        style="background:#ff0000"
+                        aria-label="Red">
+                    </button>
+
+                    <button
+                        class="color-swatch"
+                        data-color="#00ff00"
+                        style="background:#00ff00"
+                        aria-label="Green">
+                    </button>
+
+                    <button
+                        class="color-swatch"
+                        data-color="#0000ff"
+                        style="background:#0000ff"
+                        aria-label="Blue">
+                    </button>
+
+                    <button
+                        class="color-swatch"
+                        data-color="#ffff00"
+                        style="background:#ffff00"
+                        aria-label="Yellow">
+                    </button>
+
+                    <button
+                        class="color-swatch"
+                        data-color="#ffffff"
+                        style="background:#ffffff"
+                        aria-label="White">
+                    </button>
+
+                </div>
+
+
+                <h3>Hand Gestures</h3>
+
+                <div class="gesture-list">
+
+                    <p>☝️ Index Finger - Draw</p>
+
+                    <p>✌️ Two Fingers - Change Colour</p>
+
+                    <p>🖐️ Open Palm - Stop Drawing</p>
+
+                    <p>✊ Closed Fist - Clear Canvas</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>
+            Air Canvas | Computer Vision Project
+        </p>
+
+        <p>
+            Built using HTML, CSS, JavaScript
+            and MediaPipe
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script type="module" src="./app.js"></script>
+
+</body>
+
+</html>

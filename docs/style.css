@@ -1,0 +1,266 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Header */
+
+.header {
+    text-align: center;
+    padding: 30px 15px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+.header h1 {
+    font-size: 36px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+/* Main Container */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.intro h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* Application Layout */
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+/* Workspace and Controls */
+
+.workspace,
+.controls {
+    background: #1e293b;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+}
+
+.workspace h2,
+.controls h2 {
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+/* Camera */
+
+.camera-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #020617;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#webcam,
+#outputCanvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: contain;
+}
+
+#webcam {
+    transform: scaleX(-1);
+}
+
+#outputCanvas {
+    pointer-events: none;
+}
+
+#cameraPlaceholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #94a3b8;
+    gap: 10px;
+}
+
+#cameraPlaceholder h3 {
+    color: #ffffff;
+}
+
+#statusText {
+    margin: 15px 0;
+    color: #facc15;
+    font-size: 14px;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 12px 18px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#startCameraBtn {
+    background: #0284c7;
+    color: white;
+}
+
+#clearBtn {
+    background: #dc2626;
+    color: white;
+}
+
+#saveBtn {
+    background: #16a34a;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Colour Picker */
+
+.controls h3 {
+    margin: 22px 0 15px;
+}
+
+.color-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.color-swatch {
+    width: 38px;
+    height: 38px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.color-swatch.active {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+/* Gesture Instructions */
+
+.gesture-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gesture-list p {
+    color: #cbd5e1;
+    background: #0f172a;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Footer */
+
+.footer {
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 35px;
+    background: #1e293b;
+    color: #94a3b8;
+    line-height: 1.8;
+    border-top: 1px solid #334155;
+}
+
+/* Responsive Design */
+
+@media (max-width: 800px) {
+
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .intro h2 {
+        font-size: 23px;
+    }
+
+    .workspace,
+    .controls {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 18px 12px;
+    }
+
+    .buttons button {
+        flex: 1 1 100%;
+    }
+
+    .camera-stage {
+        aspect-ratio: 4 / 3;
+    }
+
+}
